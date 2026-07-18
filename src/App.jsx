@@ -8,7 +8,6 @@ import CCTVModal from './components/CCTVModal'
 import gsap from 'gsap'
 
 export default function App() {
-  const phase = useStadiumStore((state) => state.phase)
   const attendance = useStadiumStore((state) => state.attendance)
   const alertBroadcastText = useStadiumStore((state) => state.alertBroadcastText)
   const currentLanguage = useStadiumStore((state) => state.currentLanguage)

@@ -1,5 +1,4 @@
 import React, { useRef, useEffect } from 'react'
-import { useStadiumStore } from '../state/useStadiumStore'
 
 export default function AIOrb() {
   const canvasRef = useRef(null)

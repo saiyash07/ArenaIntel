@@ -18,7 +18,6 @@ export default function AgentSidebar() {
   const subAgentLogs = useStadiumStore((state) => state.subAgentLogs)
   const setAccessPathActive = useStadiumStore((state) => state.setAccessPathActive)
   const setActiveCamera = useStadiumStore((state) => state.setActiveCamera)
-  const addIncident = useStadiumStore((state) => state.addIncident)
   const resolveIncident = useStadiumStore((state) => state.resolveIncident)
   const setAlertBroadcast = useStadiumStore((state) => state.setAlertBroadcast)
 

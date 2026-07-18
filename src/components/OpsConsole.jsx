@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useStadiumStore } from '../state/useStadiumStore'
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts'
-import { Activity, ShieldAlert, Award, Zap, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 
 // Custom Dropdown Component
 function CustomSelect({ label, value, options, onChange }) {

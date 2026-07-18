@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export const useStadiumStore = create((set, get) => ({
+export const useStadiumStore = create((set) => ({
   phase: 'kickoff',
   attendance: 85000,
   shuttleFrequency: 4.0,

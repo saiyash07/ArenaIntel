@@ -149,12 +149,10 @@ function SeatingBlock({ id, startAngle, endAngle, innerRadius, outerRadius, step
 export default function StadiumMap3D() {
   const viewMode = useStadiumStore((state) => state.viewMode)
   const setViewMode = useStadiumStore((state) => state.setViewMode)
-  const activeCamera = useStadiumStore((state) => state.activeCamera)
   const setActiveCamera = useStadiumStore((state) => state.setActiveCamera)
   const layers = useStadiumStore((state) => state.layers)
   const toggleLayer = useStadiumStore((state) => state.toggleLayer)
   const accessPathActive = useStadiumStore((state) => state.accessPathActive)
-  const incidents = useStadiumStore((state) => state.incidents)
 
   // Mow stripe grid coordinates
   const grassStripes = []
