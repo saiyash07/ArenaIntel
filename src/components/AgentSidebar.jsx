@@ -36,7 +36,9 @@ export default function AgentSidebar() {
   const setAlertBroadcast = useStadiumStore((state) => state.setAlertBroadcast)
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    if (messagesEndRef.current && typeof messagesEndRef.current.scrollIntoView === 'function') {
+      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    }
   }, [messages, mcpLogs])
 
   const executeMCPLog = (toolName, params) => {
@@ -180,19 +182,19 @@ export default function AgentSidebar() {
       <div className="flex flex-wrap gap-1.5 mb-2.5">
         <button 
           onClick={() => handleSendMessage('Find wheelchair route from Gate C')}
-          className="text-[9px] font-mono text-slate-400 bg-white/5 border border-white/10 hover:border-accent-cyan hover:text-white px-2 py-1 rounded cursor-pointer transition-all"
+          className="text-[9px] font-mono text-slate-400 bg-white/5 border border-white/10 hover:border-accent-cyan hover:text-white px-2 py-1 rounded cursor-pointer transition-all focus:outline-none focus:ring-1 focus:ring-accent-cyan"
         >
           Wheelchair route Gate C
         </button>
         <button 
           onClick={() => handleSendMessage('Triage Gate A congestion')}
-          className="text-[9px] font-mono text-slate-400 bg-white/5 border border-white/10 hover:border-accent-cyan hover:text-white px-2 py-1 rounded cursor-pointer transition-all"
+          className="text-[9px] font-mono text-slate-400 bg-white/5 border border-white/10 hover:border-accent-cyan hover:text-white px-2 py-1 rounded cursor-pointer transition-all focus:outline-none focus:ring-1 focus:ring-accent-cyan"
         >
           Triage Gate A
         </button>
         <button 
           onClick={() => handleSendMessage('Inspect CCTV Gate A')}
-          className="text-[9px] font-mono text-slate-400 bg-white/5 border border-white/10 hover:border-accent-cyan hover:text-white px-2 py-1 rounded cursor-pointer transition-all"
+          className="text-[9px] font-mono text-slate-400 bg-white/5 border border-white/10 hover:border-accent-cyan hover:text-white px-2 py-1 rounded cursor-pointer transition-all focus:outline-none focus:ring-1 focus:ring-accent-cyan"
         >
           Check CCTV Gate A
         </button>
@@ -207,14 +209,16 @@ export default function AgentSidebar() {
           onChange={(e) => setInputText(e.target.value)}
           onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
           placeholder="Ask ArenaIntel..." 
-          className="flex-1 bg-black/50 border border-accent-cyan/20 rounded p-2 text-xs text-white outline-none focus:border-accent-cyan focus:shadow-[0_0_8px_rgba(0,240,255,0.1)] transition-all"
+          aria-label="Ask ArenaIntel Operations Assistant"
+          className="flex-1 bg-black/50 border border-accent-cyan/20 rounded p-2 text-xs text-white outline-none focus:border-accent-cyan focus:shadow-[0_0_8px_rgba(0,240,255,0.1)] transition-all focus:ring-1 focus:ring-accent-cyan"
         />
         <button 
           id="chat-send-btn"
           onClick={() => handleSendMessage()}
-          className="bg-accent-blue hover:bg-accent-cyan hover:text-black text-white p-2 rounded cursor-pointer transition-all flex items-center justify-center"
+          aria-label="Send message"
+          className="bg-accent-blue hover:bg-accent-cyan hover:text-black text-white p-2 rounded cursor-pointer transition-all flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-accent-cyan"
         >
-          <Send className="w-3.5 h-3.5" />
+          <Send aria-hidden="true" className="w-3.5 h-3.5" />
         </button>
       </div>
 
