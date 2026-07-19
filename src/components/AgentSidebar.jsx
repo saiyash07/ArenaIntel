@@ -160,7 +160,7 @@ export default function AgentSidebar() {
       </div>
 
       {/* Chat scroll feed */}
-      <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 mb-3">
+      <div id="chat-messages" className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 mb-3">
         {messages.map((msg, idx) => (
           <div 
             key={idx} 
