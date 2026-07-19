@@ -92,18 +92,38 @@ export default function CCTVModal() {
     }
   }, [activeCamera])
 
+  useEffect(() => {
+    if (!activeCamera) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveCamera(null)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [activeCamera, setActiveCamera])
+
   if (!activeCamera) return null
 
   return (
-    <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-[200] flex items-center justify-center transition-all duration-300">
+    <div 
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cctv-modal-title"
+      className="fixed inset-0 bg-black/75 backdrop-blur-sm z-[200] flex items-center justify-center transition-all duration-300"
+    >
       <div className="bg-[#0c0a1a] border-2 border-accent-cyan rounded-md p-6 w-[450px] max-w-[90vw] shadow-[0_0_30px_rgba(0,240,255,0.3)]">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="font-hud text-sm font-bold text-accent-cyan tracking-wider uppercase">
+          <h3 
+            id="cctv-modal-title"
+            className="font-hud text-sm font-bold text-accent-cyan tracking-wider uppercase"
+          >
             {activeCamera}
           </h3>
           <button 
             onClick={() => setActiveCamera(null)}
-            className="text-slate-400 hover:text-white font-bold text-lg cursor-pointer"
+            aria-label="Close CCTV feed"
+            className="text-slate-400 hover:text-white font-bold text-lg cursor-pointer focus:outline-none focus:text-white"
           >
             &times;
           </button>
