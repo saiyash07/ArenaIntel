@@ -65,13 +65,13 @@ export default function IncidentFeed() {
                   onClick={() => handleResolve(inc.id)}
                   className="flex-1 text-[10px] font-hud bg-white/5 hover:bg-accent-green hover:text-black border border-white/10 hover:border-accent-green px-2 py-1 rounded cursor-pointer transition-all flex items-center justify-center gap-1"
                 >
-                  <CheckCircle className="w-2.5 h-2.5" /> Resolve
+                  <CheckCircle aria-hidden="true" className="w-2.5 h-2.5" /> Resolve
                 </button>
                 <button 
                   onClick={() => handleAIDispatch(inc.zone)}
                   className="flex-1 text-[10px] font-hud bg-accent-red/20 hover:bg-accent-red text-accent-red hover:text-white border border-accent-red/30 hover:border-accent-red px-2 py-1 rounded cursor-pointer transition-all flex items-center justify-center gap-1"
                 >
-                  <AlertCircle className="w-2.5 h-2.5" /> AI Dispatch
+                  <AlertCircle aria-hidden="true" className="w-2.5 h-2.5" /> AI Dispatch
                 </button>
               </div>
             </motion.div>
