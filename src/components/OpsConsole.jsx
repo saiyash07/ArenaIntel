@@ -113,7 +113,7 @@ function CustomSelect({ label, value, options, onChange }) {
 
 // Custom Slider Component with dynamic floating tooltip
 function CustomSlider({ label, min, max, step, value, onChange, formatVal }) {
-  const [isHovered, setIsHovered] = useState(false)
+  const [isFocusedOrHovered, setIsFocusedOrHovered] = useState(false)
   const pct = ((value - min) / (max - min)) * 100
 
   return (
@@ -125,8 +125,8 @@ function CustomSlider({ label, min, max, step, value, onChange, formatVal }) {
 
       <div 
         className="relative py-2"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        onMouseEnter={() => setIsFocusedOrHovered(true)}
+        onMouseLeave={() => setIsFocusedOrHovered(false)}
       >
         <input 
           type="range"
@@ -135,7 +135,10 @@ function CustomSlider({ label, min, max, step, value, onChange, formatVal }) {
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="custom-range-slider"
+          onFocus={() => setIsFocusedOrHovered(true)}
+          onBlur={() => setIsFocusedOrHovered(false)}
+          aria-label={label}
+          className="custom-range-slider focus:outline-none focus:ring-1 focus:ring-accent-cyan rounded"
           style={{ 
             background: `linear-gradient(to right, #b026ff 0%, #00f0ff ${pct}%, rgba(255, 255, 255, 0.1) ${pct}%, rgba(255, 255, 255, 0.1) 100%)` 
           }}
@@ -146,7 +149,7 @@ function CustomSlider({ label, min, max, step, value, onChange, formatVal }) {
           className="absolute -top-7 -translate-x-1/2 bg-black/90 border border-accent-cyan/45 text-accent-cyan font-mono text-[9px] px-1.5 py-0.5 rounded shadow-lg pointer-events-none transition-opacity duration-200"
           style={{ 
             left: `${pct}%`,
-            opacity: isHovered ? 1 : 0
+            opacity: isFocusedOrHovered ? 1 : 0
           }}
         >
           {formatVal ? formatVal(value) : value}
