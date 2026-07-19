@@ -2,6 +2,20 @@ import React, { useState, useRef, useEffect } from 'react'
 import { useStadiumStore } from '../state/useStadiumStore'
 import AIOrb from './AIOrb'
 import { Send } from 'lucide-react'
+// Safe parser to render basic formatting without dangerouslySetInnerHTML
+function parseFormattedText(text) {
+  if (!text) return ''
+  const parts = text.split(/(<strong>.*?<\/strong>|<br\s*\/?>)/g)
+  return parts.map((part, index) => {
+    if (part.startsWith('<strong>') && part.endsWith('</strong>')) {
+      const innerText = part.substring(8, part.length - 9)
+      return <strong key={index}>{innerText}</strong>
+    } else if (part.match(/<br\s*\/?>/)) {
+      return <br key={index} />
+    }
+    return part
+  })
+}
 
 export default function AgentSidebar() {
   const [messages, setMessages] = useState([
@@ -155,8 +169,9 @@ export default function AgentSidebar() {
                 ? 'self-end bg-accent-cyan/10 border border-accent-cyan/20 text-white border-r-[3px] border-r-accent-cyan' 
                 : 'self-start bg-accent-purple/5 border border-accent-purple/15 text-slate-200 border-l-[3px] border-l-accent-purple'
             }`}
-            dangerouslySetInnerHTML={{ __html: msg.text }}
-          />
+          >
+            {parseFormattedText(msg.text)}
+          </div>
         ))}
         <div ref={messagesEndRef} />
       </div>
