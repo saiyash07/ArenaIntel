@@ -7,6 +7,7 @@ import { ChevronDown } from 'lucide-react'
 function CustomSelect({ label, value, options, onChange }) {
   const [isOpen, setIsOpen] = useState(false)
   const dropdownRef = useRef(null)
+  const labelId = useRef(`label-${Math.random().toString(36).substr(2, 9)}`).current
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -20,28 +21,82 @@ function CustomSelect({ label, value, options, onChange }) {
 
   const selectedOption = options.find(opt => opt.value === value)
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      setIsOpen(!isOpen)
+    } else if (e.key === 'Escape') {
+      setIsOpen(false)
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      if (!isOpen) {
+        setIsOpen(true)
+      } else {
+        const currentIndex = options.findIndex(opt => opt.value === value)
+        const nextIndex = (currentIndex + 1) % options.length
+        onChange(options[nextIndex].value)
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      if (!isOpen) {
+        setIsOpen(true)
+      } else {
+        const currentIndex = options.findIndex(opt => opt.value === value)
+        const prevIndex = (currentIndex - 1 + options.length) % options.length
+        onChange(options[prevIndex].value)
+      }
+    }
+  }
+
   return (
     <div className="control-group mb-4 relative" ref={dropdownRef}>
-      <label className="text-[10px] font-hud text-slate-400 uppercase tracking-widest block mb-1.5">{label}</label>
+      <label 
+        id={labelId}
+        className="text-[10px] font-hud text-slate-400 uppercase tracking-widest block mb-1.5"
+      >
+        {label}
+      </label>
       
-      <div 
+      <button 
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-labelledby={labelId}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full bg-black/60 border border-accent-cyan/25 hover:border-accent-cyan/60 rounded px-3 py-2.5 flex justify-between items-center cursor-pointer font-mono text-xs text-white transition-all shadow-[0_4px_10px_rgba(0,0,0,0.3)]"
+        onKeyDown={handleKeyDown}
+        className="w-full bg-black/60 border border-accent-cyan/25 hover:border-accent-cyan/60 rounded px-3 py-2.5 flex justify-between items-center cursor-pointer font-mono text-xs text-white transition-all shadow-[0_4px_10px_rgba(0,0,0,0.3)] text-left focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan"
       >
         <span>{selectedOption ? selectedOption.label : 'Select...'}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-accent-cyan transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-      </div>
+        <ChevronDown 
+          aria-hidden="true"
+          className={`w-3.5 h-3.5 text-accent-cyan transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} 
+        />
+      </button>
 
       {isOpen && (
-        <div className="absolute left-0 right-0 mt-1 bg-glass-bg border border-accent-cyan/35 rounded-md shadow-2xl z-[150] overflow-hidden backdrop-blur-md">
+        <div 
+          role="listbox"
+          aria-labelledby={labelId}
+          className="absolute left-0 right-0 mt-1 bg-glass-bg border border-accent-cyan/35 rounded-md shadow-2xl z-[150] overflow-hidden backdrop-blur-md"
+        >
           {options.map((opt) => (
             <div
               key={opt.value}
+              role="option"
+              aria-selected={opt.value === value}
+              tabIndex={0}
               onClick={() => {
                 onChange(opt.value)
                 setIsOpen(false)
               }}
-              className={`px-3.5 py-2.5 text-xs font-mono cursor-pointer transition-all ${
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  onChange(opt.value)
+                  setIsOpen(false)
+                }
+              }}
+              className={`px-3.5 py-2.5 text-xs font-mono cursor-pointer transition-all focus:outline-none focus:bg-white/10 ${
                 opt.value === value 
                   ? 'bg-accent-cyan/15 text-accent-cyan border-l-2 border-accent-cyan font-bold' 
                   : 'text-slate-300 hover:bg-white/5 hover:text-white'
