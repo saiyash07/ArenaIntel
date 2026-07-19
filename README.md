@@ -64,6 +64,11 @@ ArenaIntel 2026 is a cinematic, broadcast-grade, real-time command center dashbo
    npm run build
    ```
 
+5. Run automated test suites:
+   ```bash
+   npm run test
+   ```
+
 ---
 
 ## 📄 License
